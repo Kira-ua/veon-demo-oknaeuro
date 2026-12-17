@@ -1,0 +1,36 @@
+---
+// Source: C-003, C-005. No years of experience until the client settles 12 vs 15 (I-002).
+const items = [
+  "Замір безкоштовно, якщо ви замовляєте, а договір підписуємо на об'єкті.",
+  "Вікно виготовляємо за 48\u00A0годин, вікна постачаємо з заводу.",
+  "Монтують лише досвідчені монтажники, і точно в строк.",
+  "Гарантія залежить від профілю, а після неї діє післягарантійне обслуговування.",
+];
+---
+<section id="conditions" class="conditions" data-rec="R-004,R-008,G-R002">
+  <div class="conditions__grid container">
+    <h2 class="h2 conditions__title">Замір, договір і гарантія</h2>
+    <ul class="conditions__list">
+      {items.map((t) => <li>{t}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .conditions { background: var(--color-glass); padding-block: var(--space-2xl); }
+  .conditions__grid { display: grid; gap: var(--space-xl); }
+  .conditions__list { display: grid; gap: var(--space-xl); }
+  .conditions__list li {
+    font: var(--weight-regular) var(--text-title)/1.3 var(--font-display); letter-spacing: -0.01em;
+    max-width: 26ch;
+  }
+
+  @media (min-width: 64rem) {
+    .conditions { padding-block: var(--space-3xl) calc(var(--space-3xl) + var(--space-2xl)); }
+    .conditions__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .conditions__title { grid-column: 1 / 5; align-self: start; }
+    .conditions__list { grid-column: 5 / 13; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--gutter); }
+    /* Second column sits lower: the statements step like panes. */
+    .conditions__list li:nth-child(even) { position: relative; top: var(--space-2xl); }
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+import Icon from "./Icon.astro";
+import { phones, telegram } from "../data/site";
+const main = phones[0]!;
+---
+<div class="dock on-wall" data-dock data-rec="R-003">
+  <a class="dock__call" href={main.href} aria-label={`Подзвонити ${main.label}`}><Icon name="phone" /><span>Подзвонити</span></a>
+  <a class="dock__tg" href={telegram}><Icon name="telegram" /><span>Telegram</span></a>
+</div>
+
+<style>
+  /* Phone only: the action stays under the thumb once the hero is gone (motion 5). The page keeps room for it. */
+  .dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky);
+    display: grid; grid-template-columns: 3fr 2fr;
+    height: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--color-wall);
+    transition: transform 240ms var(--ease-out), visibility 0s linear 0s;
+  }
+  .dock a {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+    font-weight: var(--weight-bold); text-decoration: none;
+  }
+  .dock a:focus-visible { outline-offset: -5px; }
+  .dock__call { background: var(--color-accent); color: var(--color-accent-ink); }
+  .dock__call:hover { background: var(--color-accent-hover); }
+  .dock__tg { color: var(--color-bg); }
+  .dock__tg:hover { background: var(--color-wall-rule); }
+  :global(body) { padding-bottom: var(--dock-h); }
+  @media (min-width: 64rem) {
+    .dock { display: none; }
+    :global(body) { padding-bottom: 0; }
+  }
+</style>
+<style is:global>
+  /* Hidden states exist only once the script runs (.js on <html>). */
+  .js .dock:not(.is-shown) { transform: translateY(100%); visibility: hidden; transition: transform 180ms var(--ease-in), visibility 0s linear 180ms; }
+</style>

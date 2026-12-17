@@ -1,0 +1,74 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { phones, email, telegram, socials, futureNote } from "../data/site";
+const pages = ["Вікна", "Балкони і лоджії", "Двері", "Безрамне скління", "Захист вікон", "Сервіс"];
+const company = ["Про компанію", "Контакти", "Політика конфіденційності"];
+---
+<footer class="footer">
+  <div class="footer__grid container">
+    <div class="footer__brand">
+      <Logo height={44} />
+      <p>Вікна, балкони, двері й безрамне скління в Києві.</p>
+      <p class="footer__contact">
+        <a class="nums" href={phones[0]!.href}>{phones[0]!.label}</a>
+        <a class="nums" href={phones[1]!.href}>{phones[1]!.label}</a>
+        <a href={email.href}>{email.label}</a>
+      </p>
+    </div>
+
+    <nav class="footer__col" aria-label="Напрями">
+      <p class="footer__label">Напрями</p>
+      <ul>{pages.map((p) => <li><FutureLink note={futureNote}>{p}</FutureLink></li>)}</ul>
+    </nav>
+
+    <nav class="footer__col" aria-label="Компанія">
+      <p class="footer__label">Компанія</p>
+      <ul>{company.map((p) => <li><FutureLink note={futureNote}>{p}</FutureLink></li>)}</ul>
+    </nav>
+
+    <div class="footer__col" data-rec="R-009">
+      <p class="footer__label">Ми в соцмережах</p>
+      <ul>
+        {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}<span class="visually-hidden"> (нова вкладка)</span></a></li>)}
+        <li><a href={telegram} target="_blank" rel="noopener">Telegram<span class="visually-hidden"> (нова вкладка)</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__base container">
+    <p>© 2026 Wenster, Київ</p>
+    <p class="footer__lang"><span aria-current="true" lang="uk">UA</span> <FutureLink note={futureNote}>RU</FutureLink></p>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: var(--space-xl) var(--space-lg); }
+  .footer__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gutter); }
+  .footer__brand { grid-column: 1 / -1; }
+  .footer__brand { display: grid; gap: var(--space-sm); justify-items: start; max-width: 32ch; }
+  .footer__brand p { color: var(--color-muted); }
+  .footer__contact { display: grid; }
+  .footer__contact a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-text); text-underline-offset: 4px; }
+  .footer__label { font-size: var(--text-s); color: var(--color-muted); margin-bottom: var(--space-2xs); }
+  .footer__col ul { display: grid; }
+  .footer__col a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-text); text-decoration: none; }
+  .footer__col a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .footer__base {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);
+    margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: 1px solid var(--color-rule);
+    font-size: var(--text-s); color: var(--color-muted);
+  }
+  .footer__lang { display: flex; align-items: center; gap: var(--space-md); }
+  .footer__lang :global(.future-link__note) { left: auto; right: 0; }
+  .footer__lang [aria-current] { font-weight: var(--weight-bold); color: var(--color-text); }
+
+  @media (min-width: 64rem) {
+    .footer { padding-top: var(--space-2xl); }
+    .footer__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .footer__brand { grid-column: 1 / 5; }
+    .footer__grid > :nth-child(2) { grid-column: 6 / 9; }
+    .footer__grid > :nth-child(3) { grid-column: 9 / 11; }
+    .footer__grid > :nth-child(4) { grid-column: 11 / 13; }
+  }
+</style>

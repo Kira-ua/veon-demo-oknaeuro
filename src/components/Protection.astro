@@ -1,0 +1,90 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import Diagram from "./Diagram.astro";
+import { telegram, phones, futureNote } from "../data/site";
+const main = phones[0]!;
+// Source: C-008 (first banner of the current site), products_services[6].
+---
+<section id="protection" class="protection">
+  <div class="protection__grid container">
+    <div class="protection__film">
+      <h2 class="h2">Захист вікон від осколків і світла</h2>
+      <div class="protection__item">
+        <h3 class="protection__title">Бронеплівка</h3>
+        <p>Плівка тримає скло: якщо воно трісне, осколки не розлітаються по кімнаті.</p>
+      </div>
+      <div class="pane">
+        <Diagram kind="film" class="pane__diagram" />
+      </div>
+    </div>
+
+    <div class="protection__blackout on-wall" data-reveal>
+      <div class="protection__item">
+        <h3 class="protection__title">Blackout</h3>
+        <p>Рулонні штори blackout повністю затемнюють кімнату: світломаскування вночі.</p>
+      </div>
+      <div class="protection__actions">
+        <a class="btn btn--line" href={telegram}>
+          <Icon name="telegram" />
+          <span>Запитати про захист вікон</span>
+        </a>
+        <p class="protection__alt">Або телефоном: <a class="nums" href={main.href}>{main.label}</a></p>
+        <FutureLink note={futureNote}>Детальніше про захист вікон</FutureLink>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .protection { overflow: clip; }
+  .protection__grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .protection__film { display: grid; gap: var(--space-xl); padding-bottom: var(--space-xl); }
+  .protection__item { display: grid; gap: var(--space-sm); max-width: 40ch; }
+  .protection__title { font-size: var(--text-title); line-height: 1.1; letter-spacing: -0.015em; }
+
+  /* Cracked glass held by the film: a construction diagram on the glass plane (a client photo can replace it in FULL). */
+  .pane {
+    margin: 0; aspect-ratio: 4 / 3; min-height: 220px; padding: var(--space-lg);
+    display: grid; background: var(--color-glass); border-radius: var(--radius);
+  }
+  .pane :global(.pane__diagram) { color: var(--color-muted); }
+
+  /* The blackout half: the wall drops like a blind (motion 3). The wall extends to the screen edge. */
+  .protection__blackout {
+    position: relative; isolation: isolate; color: var(--color-bg);
+    display: grid; align-content: space-between; gap: var(--space-2xl);
+    padding-block: var(--space-xl);
+  }
+  .protection__blackout::before {
+    content: ""; position: absolute; z-index: -1; inset: 0 -100vmax;
+    background: var(--color-wall);
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 600ms var(--ease-out);
+  }
+  .protection__blackout p { color: var(--color-bg); }
+  .protection__blackout .protection__alt { color: var(--color-wall-muted); }
+  .protection__alt a { color: var(--color-bg); display: inline-block; padding-block: var(--space-xs); text-underline-offset: 4px; }
+  .protection__actions { display: grid; justify-items: start; gap: var(--space-sm); }
+  .protection__actions .btn { white-space: nowrap; }
+
+  /* Base reveal fades the element; here only the blind moves, the text follows it in. */
+  .protection__blackout > * { transition: opacity 400ms var(--ease-out) 300ms; }
+
+
+  @media (min-width: 64rem) {
+    .protection__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .protection__film { padding: var(--space-3xl) var(--space-2xl) var(--space-3xl) 0; }
+    /* «Blackout» lines up with «Бронеплівка»: same top as the film item under the two-line h2. */
+    .protection__blackout { padding: calc(var(--space-3xl) + var(--text-section) * 2.12 + var(--space-xl)) 0 var(--space-3xl) var(--space-2xl); align-content: start; }
+    .protection__blackout::before { inset: 0 -100vmax 0 0; transition-duration: 900ms; }
+  }
+</style>
+<style is:global>
+  /* Hidden states exist only once the script runs (.js on <html>). */
+  .js .protection__blackout[data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+  .js .protection__blackout:not(.is-visible)::before { clip-path: inset(0 0 100% 0); }
+  .js .protection__blackout:not(.is-visible) > * { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .js .protection__blackout:not(.is-visible)::before { clip-path: inset(0 0 0 0); } }
+  @media (prefers-reduced-motion: reduce) { .js .protection__blackout:not(.is-visible) > * { opacity: 1; } }
+</style>

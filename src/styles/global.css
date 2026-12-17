@@ -1,0 +1,82 @@
+/* Technical base (demo-base) + Wenster page-wide rules. Colours and fonts only through tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-color: var(--color-muted) var(--color-bg); caret-color: var(--color-accent); }
+html, body { overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: 1.55;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+img, video, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--weight-bold); overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+dl, dd { margin: 0; }
+a { color: inherit; }
+::selection { background: var(--color-text); color: var(--color-bg); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.on-wall :focus-visible { outline-color: var(--color-focus-wall); }
+.skip-link { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-modal); padding: var(--space-sm) var(--space-md); background: var(--color-text); color: var(--color-bg); font-weight: var(--weight-bold); }
+.skip-link:focus { top: var(--space-md); }
+.container { width: min(100% - 2 * var(--space), var(--container)); margin-inline: auto; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nums { font-variant-numeric: tabular-nums; }
+
+/* Section head: h2 + one line. */
+.h2 { font-size: var(--text-section); line-height: 1.06; letter-spacing: -0.02em; max-width: 22ch; }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 44ch; }
+
+/* Buttons: primary = дія «Подзвонити» (червоний), secondary = контур. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-height: var(--control-h); padding: 0 var(--space-lg);
+  border: var(--frame) solid transparent; border-radius: var(--radius);
+  font: var(--weight-bold) var(--text-body)/1 var(--font-body);
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn svg { flex-shrink: 0; width: 20px; height: 20px; }
+@media (max-width: 29.99rem) { .btn { padding-inline: var(--space-md); } }
+.btn:active { transform: translateY(1px); }
+.btn--call { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+.btn--call:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.btn--line { background: transparent; color: var(--color-text); border-color: var(--color-text); }
+.btn--line:hover { background: var(--color-text); color: var(--color-bg); }
+.on-wall .btn--line { color: var(--color-bg); border-color: var(--color-bg); }
+.on-wall .btn--line:hover { background: var(--color-bg); color: var(--color-text); }
+
+/* Reveal-on-scroll hook (src/scripts/reveal.ts). Hidden only under .js; the effect per element is set in its component. */
+[data-reveal] { transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+.js [data-reveal]:not(.is-visible) { opacity: 0; transform: translateY(12px); }
+[id] { scroll-margin-top: var(--header-h, 0px); }
+
+/* FutureLink: майбутня сторінка — неактивна, з підказкою «Розділ у розробці». */
+.future-link {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--color-muted); cursor: default;
+  text-decoration: underline dashed 1px; text-underline-offset: 4px; text-decoration-color: var(--color-rule);
+}
+.on-wall .future-link { color: var(--color-wall-muted); text-decoration-color: var(--color-wall-rule); }
+.future-link__note[aria-hidden="true"] {
+  position: absolute; left: 0; bottom: calc(100% - var(--space-2xs));
+  transform: translateY(4px); white-space: nowrap; padding: var(--space-xs) var(--space-sm);
+  font-size: var(--text-s); font-weight: var(--weight-regular); line-height: 1.2;
+  background: var(--color-text); color: var(--color-bg); border-radius: var(--radius);
+  opacity: 0; pointer-events: none; z-index: var(--z-raised);
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.on-wall .future-link__note[aria-hidden="true"] { background: var(--color-bg); color: var(--color-text); }
+.future-link:hover .future-link__note, .future-link:focus-visible .future-link__note { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
+  .js [data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+}

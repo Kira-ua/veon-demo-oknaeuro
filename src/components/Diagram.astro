@@ -1,0 +1,87 @@
+---
+// Construction diagrams of each product, drawn as thin drafting lines (elevation symbols, not illustrations).
+// Decorative: the text beside each diagram names the product.
+type Kind = "windows" | "balcony" | "frameless" | "doors" | "accessories" | "service" | "film";
+interface Props { kind: Kind; class?: string; }
+const { kind, class: cls } = Astro.props;
+const box: Record<Kind, string> = {
+  windows: "0 0 120 160",
+  balcony: "0 0 220 110",
+  frameless: "0 0 220 96",
+  doors: "0 0 84 172",
+  accessories: "0 0 150 130",
+  service: "0 0 130 130",
+  film: "0 0 160 120",
+};
+---
+<div class:list={["diagram", `diagram--${kind}`, cls]} aria-hidden="true">
+  <svg viewBox={box[kind]} preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" focusable="false">
+    {kind === "windows" && <>
+      <rect x="2" y="2" width="116" height="156" />
+      <rect x="9" y="9" width="102" height="142" />
+      <path d="M60 9v142" />
+      <rect x="15" y="15" width="39" height="130" />
+      <rect x="66" y="15" width="39" height="130" />
+      <path class="d-dash" d="M105 15 66 80l39 65M66 15l19.5 130L105 15" />
+      <path d="M70 76v10" stroke-width="2.5" />
+    </>}
+    {kind === "balcony" && <>
+      <path d="M2 4h216M2 60h216M2 106h216M2 4v102M218 4v102" />
+      <path d="M57 4v56M112 4v56M167 4v56" />
+      <rect x="62" y="9" width="45" height="46" />
+      <path class="d-dash" d="M107 9 62 32l45 23" />
+      <path d="M2 72h216M2 84h216M2 96h216" class="d-thin" />
+    </>}
+    {kind === "frameless" && <>
+      <path d="M2 4h216M2 92h216" />
+      <path d="M2 8h216M2 88h216" class="d-thin" />
+      <path d="M8 12v72M50 12v72M54 12v72M96 12v72M100 12v72M142 12v72" />
+      <path d="M146 12l26 8v56l-26 8M172 20v56" />
+      <path d="M176 22l26-10v72l-26-10z" />
+      <path class="d-dash" d="M120 48h22" />
+    </>}
+    {kind === "doors" && <>
+      <path d="M2 170V2h80v168" />
+      <path d="M2 170h80" class="d-thin" />
+      <rect x="9" y="9" width="66" height="158" />
+      <rect x="17" y="18" width="50" height="58" class="d-thin" />
+      <rect x="17" y="98" width="50" height="58" class="d-thin" />
+      <path d="M62 84h10M62 84v8" stroke-width="2.5" />
+      <path d="M9 30h-4M9 140h-4" stroke-width="2.5" />
+    </>}
+    {kind === "accessories" && <>
+      <rect x="10" y="2" width="130" height="16" />
+      <path d="M14 18v92M136 18v92" />
+      <path d="M14 26h122M14 34h122M14 42h122M14 50h122M14 58h122" class="d-thin" />
+      <path d="M14 64h122" />
+      <path d="M75 64v46" />
+      <path d="M80 70v34M86 70v34M92 70v34M98 70v34M104 70v34M110 70v34M116 70v34M122 70v34M128 70v34M80 76h48M80 82h48M80 88h48M80 94h48M80 100h48" class="d-thin" />
+      <path d="M4 110h142v8H4z" />
+    </>}
+    {kind === "service" && <>
+      <path d="M8 122V8h114" />
+      <path d="M20 122V20h102" class="d-thin" />
+      <rect x="26" y="34" width="12" height="34" />
+      <path d="M32 44v14" class="d-thin" />
+      <path d="M66 112l40-40h14v-8" />
+      <path d="M66 112l-6-6 40-40" />
+      <path d="M44 92h20M44 98h14" class="d-dash" />
+    </>}
+    {kind === "film" && <>
+      <rect x="2" y="2" width="156" height="116" />
+      <rect x="10" y="10" width="140" height="100" />
+      <rect x="15" y="15" width="130" height="90" class="d-dash" />
+      <path d="M96 52 70 15M96 52l16-37M96 52l49 6M96 52l42 53M96 52 82 105M96 52 30 92M96 52 15 44" />
+      <path d="M86 40l12-5 12 7 3 13-8 9-14 1-9-10z" />
+      <path d="M78 30l20-9 22 6 12 18-3 22-17 15-23 1-17-14-4-20z" class="d-thin" />
+    </>}
+  </svg>
+</div>
+<style>
+  /* The diagram never sizes its box: it fills whatever room the layout gives it. */
+  .diagram { position: relative; color: var(--color-drawing); min-width: 0; min-height: 0; }
+  .diagram svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .diagram :global(path), .diagram :global(rect) { vector-effect: non-scaling-stroke; }
+  .diagram :global(.d-thin) { stroke-width: 1; }
+  .diagram :global(.d-dash) { stroke-width: 1; stroke-dasharray: 4 4; }
+</style>

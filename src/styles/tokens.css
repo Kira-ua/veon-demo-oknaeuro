@@ -1,0 +1,76 @@
+/* Hallmark · shape: custom «стіна з прорізами» · genre: modern-minimal · theme: custom · job: hire · idea: "Арка з логотипа Wenster — проріз у темно-синій стіні, а сторінка — фасад із прорізів-виробів" · vibe: "точна, світла, київська, конструктивна"
+ * paper: #F2F5F7 · accent: #D5121E · display: Geologica · body: Geologica · hero: арковий проріз у стіні з H1 і дією всередині, умови на стіні · nav: папір, логотип, якорі, кнопка-номер · footer: компактний паперовий · imagery: typographic + construction diagrams of products · signature: «фасад» напрямів із прорізів різних пропорцій і безрамне скління без рамки
+ * axes: light/grotesk-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R (немає фото клієнта), прорізи тримають композицію типографікою й креслярськими схемами виробів */
+/* Hallmark · F20 · div.opening__glass (балкони, безрамне скління): «2 + 1» — це схема виробу праворуч на два рядки поруч із текстом і дією, а не сирота в сітці */
+/* Client design tokens from design/concept.md (veon-concept: #141E34, #F2F5F7, #D5121E, #525D73, #E3E9EE, #FFF7F6 · Geologica). */
+:root {
+  /* colour roles */
+  --color-bg: #F2F5F7;          /* папір */
+  --color-text: #141E34;        /* стіна й чорнило */
+  --color-wall: #141E34;
+  --color-accent: #D5121E;      /* сигнал: лише «Подзвонити» і фокус на папері */
+  --color-accent-hover: #B80F1A;
+  --color-accent-ink: #FFF7F6;  /* текст на червоному */
+  --color-muted: #525D73;       /* другорядний текст на папері */
+  --color-glass: #E3E9EE;       /* скляна площина */
+  --color-glass-deep: #D5DDE5;
+  --color-rule: #C3CCD7;        /* лінія */
+  --color-drawing: #8F9BB0;     /* креслярські лінії схем виробів */
+  --color-wall-muted: #AEB8CB;  /* другорядний текст на стіні */
+  --color-wall-rule: #2E3A55;   /* лінія на стіні */
+  --color-focus: #D5121E;
+  --color-focus-wall: #F2F5F7;
+
+  /* type */
+  --font-display: "Geologica Variable", "Geologica", system-ui, sans-serif;
+  --font-body: "Geologica Variable", "Geologica", system-ui, sans-serif;
+  --weight-regular: 400;
+  --weight-bold: 700;
+  --text-s: 0.875rem;                                  /* 14 */
+  --text-body: 1.0625rem;                              /* 17 */
+  --text-lead: 1.3125rem;                              /* 21 */
+  --text-title: 1.6875rem;                             /* 27 */
+  --text-section: clamp(2.125rem, 1.4rem + 1.9vw, 3rem);    /* 34–48 */
+  --text-display: clamp(2.25rem, 0.9rem + 4.1vw, 4.75rem);  /* 36–76 */
+
+  /* space */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --space: clamp(16px, 5vw, 80px);   /* поля сторінки */
+  --gutter: 24px;
+  --container: 1360px;
+
+  /* shape */
+  --radius: 2px;
+  --frame: 2px;
+  --arch-rise: clamp(56px, 11vw, 160px);
+  --header-h: 64px;
+  --control-h: 52px;
+  --dock-h: 60px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur: 600ms;
+
+  /* layers */
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-nav: 300;
+  --z-modal: 400;
+}
+
+@media (min-width: 64rem) {
+  :root { --header-h: 72px; }
+}

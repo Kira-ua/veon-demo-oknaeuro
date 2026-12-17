@@ -1,0 +1,130 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { anchors, phones, telegram, email, schedule } from "../data/site";
+const main = phones[0]!;
+---
+<header class="header" data-header data-rec="R-002,R-003">
+  <div class="header__bar container">
+    <Logo height={40} class="header__logo" />
+
+    <nav class="header__nav" aria-label="Розділи сторінки">
+      <ul>
+        {anchors.map((a) => <li><a href={`#${a.id}`}>{a.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__tg" href={telegram} aria-label="Написати в Telegram">
+        <Icon name="telegram" size={22} />
+      </a>
+      <a class="btn btn--call header__call" href={main.href} aria-label={`Подзвонити ${main.label}`}>
+        <Icon name="phone" />
+        <span class="header__call-num nums">{main.label}</span>
+      </a>
+      <button class="header__menu" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+        <span data-menu-label>Меню</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu on-wall" id="site-menu" data-menu hidden>
+    <div class="menu__inner container">
+      <nav aria-label="Меню">
+        <ul class="menu__list">
+          {anchors.map((a) => <li><a href={`#${a.id}`} data-menu-link>{a.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="menu__contact">
+        <p class="menu__title">Зв'язатися</p>
+        <ul>
+          {phones.map((p) => <li><a class="nums" href={p.href}>{p.label}</a></li>)}
+          <li><a href={telegram}>Telegram</a></li>
+          <li><a href={email.href}>{email.label}</a></li>
+        </ul>
+        <p class="menu__hours nums">{schedule}</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky; top: 0; z-index: var(--z-nav);
+    background: var(--color-bg);
+  }
+  .header::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: var(--color-rule); opacity: 0;
+    transition: opacity var(--dur-short) var(--ease-out);
+  }
+  .header.is-scrolled::after { opacity: 1; }
+  .header__bar {
+    display: flex; align-items: center; gap: var(--space-md);
+    height: var(--header-h);
+  }
+  .header__logo { margin-right: auto; }
+  .header__logo :global(img) { height: 34px; }
+
+  .header__nav { display: none; }
+  .header__nav ul { display: flex; gap: var(--space-lg); }
+  .header__nav a {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-size: var(--text-s); text-decoration: none; color: var(--color-text);
+    background-image: linear-gradient(var(--color-text), var(--color-text));
+    background-size: 0 2px; background-position: 0 calc(100% - 8px); background-repeat: no-repeat;
+    transition: background-size var(--dur-short) var(--ease-out);
+  }
+  .header__nav a:hover { background-size: 100% 2px; }
+
+  .header__actions { display: flex; align-items: center; gap: var(--space-xs); }
+  .header__tg {
+    display: inline-grid; place-items: center; width: 44px; height: 44px;
+    color: var(--color-text); border-radius: var(--radius);
+    transition: background-color var(--dur-short) var(--ease-out);
+  }
+  .header__tg:hover { background: var(--color-glass); }
+  .header__call { min-height: 44px; width: 44px; padding: 0; }
+  .header__call-num { display: none; }
+  .header__menu {
+    min-height: 44px; min-width: calc(var(--space-2xl) + var(--space-lg)); padding: 0 var(--space-sm);
+    border: var(--frame) solid var(--color-text); border-radius: var(--radius);
+    background: transparent; color: var(--color-text);
+    font: var(--weight-bold) var(--text-s)/1 var(--font-body); cursor: pointer;
+    transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+  }
+  .header__menu:hover, .header__menu[aria-expanded="true"] { background: var(--color-text); color: var(--color-bg); }
+  :global(html:not(.js)) .header__menu { display: none; }
+
+  @media (min-width: 40rem) {
+    .header__call { width: auto; padding: 0 var(--space-md); }
+    .header__call-num { display: inline; }
+  }
+  @media (min-width: 64rem) {
+    .header__logo :global(img) { height: 40px; }
+  }
+  @media (min-width: 75rem) {
+    .header__bar { gap: var(--space-xl); }
+    .header__logo { margin-right: 0; }
+    .header__nav { display: block; margin-right: auto; }
+    .header__menu { display: none; }
+  }
+
+  /* Menu: full-screen panel on the wall. */
+  .menu {
+    position: fixed; inset: var(--header-h) 0 0 0; z-index: var(--z-modal);
+    background: var(--color-wall); color: var(--color-bg);
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  .menu[hidden] { display: none; }
+  .menu__inner { display: grid; gap: var(--space-xl); padding-block: var(--space-xl) var(--space-2xl); }
+  .menu__list a {
+    display: flex; align-items: center; min-height: 56px;
+    font: var(--weight-bold) var(--text-title)/1.1 var(--font-display); letter-spacing: -0.01em;
+    color: var(--color-bg); text-decoration: none;
+  }
+  .menu__list a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .menu__title { color: var(--color-wall-muted); font-size: var(--text-s); margin-bottom: var(--space-xs); }
+  .menu__contact a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-bg); font-size: var(--text-lead); text-underline-offset: 4px; }
+  .menu__hours { margin-top: var(--space-sm); color: var(--color-wall-muted); }
+</style>

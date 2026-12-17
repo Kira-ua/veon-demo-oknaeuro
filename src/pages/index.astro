@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Directions from "../components/Directions.astro";
+import Protection from "../components/Protection.astro";
+import Process from "../components/Process.astro";
+import Conditions from "../components/Conditions.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import Dock from "../components/Dock.astro";
+---
+<Base
+  lang="uk"
+  title="Пластикові вікна та балкони в Києві під ключ — Wenster"
+  description="Wenster: металопластикові вікна, балкони під ключ, двері й безрамне скління в Києві. Прорахунок за 15 хвилин, безкоштовний замір при замовленні."
+>
+  <Header slot="header" />
+  <Hero />
+  <Directions />
+  <Protection />
+  <Process />
+  <Conditions />
+  <Contacts />
+  <Fragment slot="footer">
+    <Footer />
+    <Dock />
+  </Fragment>
+</Base>
+<script src="../scripts/ui.ts"></script>

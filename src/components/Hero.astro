@@ -1,0 +1,129 @@
+---
+import Icon from "./Icon.astro";
+import { phones, telegram, schedule, scheduleOff } from "../data/site";
+const [main, second] = phones;
+---
+<section id="hero" class="hero" data-rec="R-001,R-008,G-R001,M-R001,R-SEO-001,R-SEO-004">
+  <div class="hero__grid container">
+    <div class="hero__arch">
+      <div class="hero__lattice" aria-hidden="true">
+        <svg class="hero__fan" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="currentColor" focusable="false">
+          <path d="M50 100 50 0M50 100 14.6 29.3M50 100 85.4 29.3M50 100 0 100M50 100 100 100" />
+        </svg>
+      </div>
+      <div class="hero__copy">
+        <h1 class="hero__title">Пластикові вікна та балкони в&nbsp;Києві під ключ</h1>
+        <p class="hero__line">Усе, що пов'язано зі склінням і віконними системами, від прорахунку до монтажу.</p>
+        <div class="hero__actions">
+          <a class="btn btn--call" href={main!.href} aria-label={`Подзвонити ${main!.label}`}>
+            <Icon name="phone" />
+            <span><span class="hero__verb">Подзвонити </span><span class="nums">{main!.label}</span></span>
+          </a>
+          <a class="btn btn--line" href={telegram}>
+            <Icon name="telegram" />
+            <span>Написати в Telegram</span>
+          </a>
+        </div>
+        <div class="hero__sched nums">{schedule}, {scheduleOff.toLowerCase()}</div>
+      </div>
+    </div>
+
+    <div class="hero__aside on-wall" data-rec="R-004">
+      <dl class="hero__facts">
+        <div><dt class="nums">15&nbsp;хв</dt><dd>прорахунок ціни</dd></div>
+        <div><dt class="nums">48&nbsp;год</dt><dd>виготовлення вікна</dd></div>
+        <div><dt>Безкоштовно</dt><dd>замір при замовленні</dd></div>
+      </dl>
+      <div class="hero__hours">
+        <span class="hero__hours-sched"><span class="nums">{schedule}</span>, {scheduleOff.toLowerCase()}.<br /></span>
+        Другий номер: <a class="nums" href={second!.href}>{second!.label}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { background: var(--color-wall); padding-top: var(--space-md); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+  /* The arch: a paper opening in the wall. Only its edge moves (motion 1); text is static. */
+  .hero__arch { position: relative; isolation: isolate; color: var(--color-text); }
+  .hero__arch::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: var(--color-bg);
+    border-radius: 50% 50% 0 0 / var(--arch-rise) var(--arch-rise) 0 0;
+    transform-origin: 50% 100%;
+    animation: arch-open 450ms var(--ease-out) both;
+  }
+  @keyframes arch-open {
+    from { transform: scale(.95, .97); }
+    to { transform: none; }
+  }
+  /* Desktop: the arch carries the glazing of the logo's arched window (frame, fanlight bars, mullion). */
+  .hero__lattice { display: none; }
+  .hero__copy {
+    position: relative;
+    padding: calc(var(--arch-rise) + var(--space-sm)) clamp(20px, 4vw, 64px) var(--space-xl);
+    display: grid; gap: var(--space-lg);
+  }
+  .hero__title {
+    font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.03em;
+    max-width: 16ch;
+  }
+  .hero__line { font-size: var(--text-lead); line-height: 1.4; color: var(--color-muted); max-width: 34ch; }
+  .hero__actions { display: grid; gap: var(--space-sm); margin-top: var(--space-xs); }
+
+  .hero__aside { color: var(--color-bg); padding-block: var(--space-lg) var(--space-xl); display: grid; gap: var(--space-xl); }
+  .hero__facts { display: grid; gap: var(--space-lg); }
+  .hero__facts div { display: grid; gap: var(--space-2xs); }
+  .hero__facts dt { font: var(--weight-bold) var(--text-title)/1.1 var(--font-display); letter-spacing: -0.01em; }
+  .hero__facts dd { color: var(--color-wall-muted); }
+  /* Phone: the schedule sits right under the actions, inside the first screen. */
+  .hero__sched { margin-top: calc(-1 * var(--space-xs)); font-size: var(--text-s); color: var(--color-muted); }
+  .hero__hours-sched { display: none; }
+  .hero__hours { color: var(--color-wall-muted); font-size: var(--text-s); line-height: 1.7; }
+  .hero__hours a { color: var(--color-bg); display: inline-block; padding-block: var(--space-xs); text-underline-offset: 4px; }
+
+  .hero__actions .btn { min-width: 0; }
+  @media (max-width: 24.24rem) {
+    .hero__verb { display: none; }
+  }
+  @media (min-width: 40rem) {
+    .hero__actions { display: flex; flex-wrap: wrap; }
+    .hero__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .hero__arch::before { animation-duration: 600ms; }
+  }
+
+  @media (min-width: 64rem) {
+    .hero__sched { display: none; }
+    .hero__hours-sched { display: inline; }
+    .hero { padding-top: var(--space-xl); }
+    .hero__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);
+      min-height: min(calc(100svh - var(--header-h) - var(--space-xl)), 780px);
+    }
+    .hero__arch { grid-column: 1 / 9; display: flex; flex-direction: column; justify-content: flex-end; }
+    .hero__lattice {
+      --inset: var(--space-xl);
+      display: block; position: relative; flex: 1; min-height: calc(var(--arch-rise) + var(--space-2xl));
+      margin: var(--inset) var(--inset) 0;
+      border: var(--frame) solid var(--color-rule); border-bottom-width: var(--frame);
+      border-radius: 50% 50% 0 0 / calc(var(--arch-rise) - var(--inset)) calc(var(--arch-rise) - var(--inset)) 0 0;
+      color: var(--color-rule);
+    }
+    .hero__lattice::before, .hero__lattice::after { content: ""; position: absolute; background: currentColor; }
+    /* spring line of the fanlight */
+    .hero__lattice::before { left: 0; right: 0; top: calc(var(--arch-rise) - var(--inset)); height: 1.5px; }
+    /* mullion */
+    .hero__lattice::after { left: calc(50% - 0.75px); width: 1.5px; top: calc(var(--arch-rise) - var(--inset)); bottom: 0; }
+    .hero__fan { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--arch-rise) - var(--inset)); }
+    .hero__fan path { vector-effect: non-scaling-stroke; stroke-width: 1.5; }
+    .hero__copy { padding: var(--space-xl) clamp(40px, 4.4vw, 72px) var(--space-2xl); }
+    .hero__aside {
+      grid-column: 9 / 13; align-self: end;
+      padding: 0 0 var(--space-2xl) var(--space-lg);
+    }
+    .hero__facts { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+    .hero__facts dt { font-size: var(--text-section); line-height: 1; letter-spacing: -0.02em; }
+  }
+</style>
